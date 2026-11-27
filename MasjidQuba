@@ -7,12 +7,20 @@ blueprint:
     Jumuah only ever fires on Fridays. Each slot (plus global) has one-shot 'skip next ON/OFF' helpers,
     and one global pause Timer holds everything — ON, OFF, circadian — until it finishes. Optionally keeps
     target light(s) on a circadian colour-temperature curve.
+    Each prayer has an Enabled tick so one automation can cover only some of them. After ON and OFF the
+    lights are checked and the action is sent again if they did not reach the expected state.
   domain: automation
   input:
     fajr_section:
       name: Fajr
       collapsed: true
       input:
+        fajr_enabled:
+          name: Fajr - enabled
+          description: Untick to leave Fajr out of this automation completely. Its triggers do nothing and none of its other boxes need filling in. Use this to run Fajr from a separate automation with its own light settings.
+          default: true
+          selector:
+            boolean: {}
         fajr_entity:
           name: Fajr - time sensor
           description: The Awqaat MT time sensor for Fajr (used by the "minutes before/after" option below).
@@ -44,9 +52,10 @@ blueprint:
         fajr_on_trigger_entity:
           name: Fajr ON - trigger entity
           description: e.g. a door sensor or amplifier. Only used if the toggle above is on.
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         fajr_on_trigger_to_state:
           name: Fajr ON - trigger entity's state to watch for
           description: e.g. "on", "open", "playing". Only used if the toggle above is on.
@@ -61,9 +70,10 @@ blueprint:
             condition: {}
         fajr_skip_next_on_entity:
           name: Fajr - 'skip next ON' helper
-          description: An input_boolean helper (required). When it's on, the very next ON for this slot
+          description: An input_boolean helper (optional). When it's on, the very next ON for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -98,9 +108,10 @@ blueprint:
             boolean: {}
         fajr_off_trigger_entity:
           name: Fajr OFF - trigger entity
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         fajr_off_trigger_to_state:
           name: Fajr OFF - trigger entity's state to watch for
           default: ''
@@ -114,9 +125,10 @@ blueprint:
             condition: {}
         fajr_skip_next_off_entity:
           name: Fajr - 'skip next OFF' helper
-          description: An input_boolean helper (required). When it's on, the very next OFF for this slot
+          description: An input_boolean helper (optional). When it's on, the very next OFF for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -125,6 +137,12 @@ blueprint:
       name: Dhuhr
       collapsed: true
       input:
+        dhuhr_enabled:
+          name: Dhuhr - enabled
+          description: Untick to leave Dhuhr out of this automation completely. Its triggers do nothing and none of its other boxes need filling in. Use this to run Dhuhr from a separate automation with its own light settings.
+          default: true
+          selector:
+            boolean: {}
         dhuhr_entity:
           name: Dhuhr - time sensor
           description: The Awqaat MT time sensor for Dhuhr (used by the "minutes before/after" option
@@ -157,9 +175,10 @@ blueprint:
         dhuhr_on_trigger_entity:
           name: Dhuhr ON - trigger entity
           description: e.g. a door sensor or amplifier. Only used if the toggle above is on.
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         dhuhr_on_trigger_to_state:
           name: Dhuhr ON - trigger entity's state to watch for
           description: e.g. "on", "open", "playing". Only used if the toggle above is on.
@@ -173,16 +192,17 @@ blueprint:
           selector:
             condition: {}
         dhuhr_exclude_fridays:
-          name: Exclude Fridays
-          description: If on, Dhuhr does nothing at all on Fridays (use this if Jumuah covers Friday instead).
+          name: Dhuhr - skip on Fridays
+          description: When off, Dhuhr runs every day, Fridays included. When on, Dhuhr does nothing on Fridays (use this if Jumuah covers Friday instead).
           default: false
           selector:
             boolean: {}
         dhuhr_skip_next_on_entity:
           name: Dhuhr - 'skip next ON' helper
-          description: An input_boolean helper (required). When it's on, the very next ON for this slot
+          description: An input_boolean helper (optional). When it's on, the very next ON for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -217,9 +237,10 @@ blueprint:
             boolean: {}
         dhuhr_off_trigger_entity:
           name: Dhuhr OFF - trigger entity
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         dhuhr_off_trigger_to_state:
           name: Dhuhr OFF - trigger entity's state to watch for
           default: ''
@@ -233,9 +254,10 @@ blueprint:
             condition: {}
         dhuhr_skip_next_off_entity:
           name: Dhuhr - 'skip next OFF' helper
-          description: An input_boolean helper (required). When it's on, the very next OFF for this slot
+          description: An input_boolean helper (optional). When it's on, the very next OFF for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -244,6 +266,12 @@ blueprint:
       name: Asr
       collapsed: true
       input:
+        asr_enabled:
+          name: Asr - enabled
+          description: Untick to leave Asr out of this automation completely. Its triggers do nothing and none of its other boxes need filling in. Use this to run Asr from a separate automation with its own light settings.
+          default: true
+          selector:
+            boolean: {}
         asr_entity:
           name: Asr - time sensor
           description: The Awqaat MT time sensor for Asr (used by the "minutes before/after" option below).
@@ -275,9 +303,10 @@ blueprint:
         asr_on_trigger_entity:
           name: Asr ON - trigger entity
           description: e.g. a door sensor or amplifier. Only used if the toggle above is on.
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         asr_on_trigger_to_state:
           name: Asr ON - trigger entity's state to watch for
           description: e.g. "on", "open", "playing". Only used if the toggle above is on.
@@ -292,9 +321,10 @@ blueprint:
             condition: {}
         asr_skip_next_on_entity:
           name: Asr - 'skip next ON' helper
-          description: An input_boolean helper (required). When it's on, the very next ON for this slot
+          description: An input_boolean helper (optional). When it's on, the very next ON for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -329,9 +359,10 @@ blueprint:
             boolean: {}
         asr_off_trigger_entity:
           name: Asr OFF - trigger entity
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         asr_off_trigger_to_state:
           name: Asr OFF - trigger entity's state to watch for
           default: ''
@@ -345,9 +376,10 @@ blueprint:
             condition: {}
         asr_skip_next_off_entity:
           name: Asr - 'skip next OFF' helper
-          description: An input_boolean helper (required). When it's on, the very next OFF for this slot
+          description: An input_boolean helper (optional). When it's on, the very next OFF for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -356,6 +388,12 @@ blueprint:
       name: Maghrib
       collapsed: true
       input:
+        maghrib_enabled:
+          name: Maghrib - enabled
+          description: Untick to leave Maghrib out of this automation completely. Its triggers do nothing and none of its other boxes need filling in. Use this to run Maghrib from a separate automation with its own light settings.
+          default: true
+          selector:
+            boolean: {}
         maghrib_entity:
           name: Maghrib - time sensor
           description: The Awqaat MT time sensor for Maghrib (used by the "minutes before/after" option
@@ -388,9 +426,10 @@ blueprint:
         maghrib_on_trigger_entity:
           name: Maghrib ON - trigger entity
           description: e.g. a door sensor or amplifier. Only used if the toggle above is on.
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         maghrib_on_trigger_to_state:
           name: Maghrib ON - trigger entity's state to watch for
           description: e.g. "on", "open", "playing". Only used if the toggle above is on.
@@ -405,9 +444,10 @@ blueprint:
             condition: {}
         maghrib_skip_next_on_entity:
           name: Maghrib - 'skip next ON' helper
-          description: An input_boolean helper (required). When it's on, the very next ON for this slot
+          description: An input_boolean helper (optional). When it's on, the very next ON for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -442,9 +482,10 @@ blueprint:
             boolean: {}
         maghrib_off_trigger_entity:
           name: Maghrib OFF - trigger entity
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         maghrib_off_trigger_to_state:
           name: Maghrib OFF - trigger entity's state to watch for
           default: ''
@@ -458,9 +499,10 @@ blueprint:
             condition: {}
         maghrib_skip_next_off_entity:
           name: Maghrib - 'skip next OFF' helper
-          description: An input_boolean helper (required). When it's on, the very next OFF for this slot
+          description: An input_boolean helper (optional). When it's on, the very next OFF for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -469,6 +511,12 @@ blueprint:
       name: Isha
       collapsed: true
       input:
+        isha_enabled:
+          name: Isha - enabled
+          description: Untick to leave Isha out of this automation completely. Its triggers do nothing and none of its other boxes need filling in. Use this to run Isha from a separate automation with its own light settings.
+          default: true
+          selector:
+            boolean: {}
         isha_entity:
           name: Isha - time sensor
           description: The Awqaat MT time sensor for Isha (used by the "minutes before/after" option below).
@@ -500,9 +548,10 @@ blueprint:
         isha_on_trigger_entity:
           name: Isha ON - trigger entity
           description: e.g. a door sensor or amplifier. Only used if the toggle above is on.
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         isha_on_trigger_to_state:
           name: Isha ON - trigger entity's state to watch for
           description: e.g. "on", "open", "playing". Only used if the toggle above is on.
@@ -517,9 +566,10 @@ blueprint:
             condition: {}
         isha_skip_next_on_entity:
           name: Isha - 'skip next ON' helper
-          description: An input_boolean helper (required). When it's on, the very next ON for this slot
+          description: An input_boolean helper (optional). When it's on, the very next ON for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -554,9 +604,10 @@ blueprint:
             boolean: {}
         isha_off_trigger_entity:
           name: Isha OFF - trigger entity
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         isha_off_trigger_to_state:
           name: Isha OFF - trigger entity's state to watch for
           default: ''
@@ -570,9 +621,10 @@ blueprint:
             condition: {}
         isha_skip_next_off_entity:
           name: Isha - 'skip next OFF' helper
-          description: An input_boolean helper (required). When it's on, the very next OFF for this slot
+          description: An input_boolean helper (optional). When it's on, the very next OFF for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -581,6 +633,12 @@ blueprint:
       name: Jumuah
       collapsed: true
       input:
+        jumuah_enabled:
+          name: Jumuah - enabled
+          description: Untick to leave Jumuah out of this automation completely. Its triggers do nothing and none of its other boxes need filling in. Use this to run Jumuah from a separate automation with its own light settings.
+          default: true
+          selector:
+            boolean: {}
         jumuah_entity:
           name: Jumuah - time sensor
           description: The Awqaat MT time sensor for Jumuah (used by the "minutes before/after" option
@@ -613,9 +671,10 @@ blueprint:
         jumuah_on_trigger_entity:
           name: Jumuah ON - trigger entity
           description: e.g. a door sensor or amplifier. Only used if the toggle above is on.
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         jumuah_on_trigger_to_state:
           name: Jumuah ON - trigger entity's state to watch for
           description: e.g. "on", "open", "playing". Only used if the toggle above is on.
@@ -630,9 +689,10 @@ blueprint:
             condition: {}
         jumuah_skip_next_on_entity:
           name: Jumuah - 'skip next ON' helper
-          description: An input_boolean helper (required). When it's on, the very next ON for this slot
+          description: An input_boolean helper (optional). When it's on, the very next ON for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -667,9 +727,10 @@ blueprint:
             boolean: {}
         jumuah_off_trigger_entity:
           name: Jumuah OFF - trigger entity
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         jumuah_off_trigger_to_state:
           name: Jumuah OFF - trigger entity's state to watch for
           default: ''
@@ -683,9 +744,10 @@ blueprint:
             condition: {}
         jumuah_skip_next_off_entity:
           name: Jumuah - 'skip next OFF' helper
-          description: An input_boolean helper (required). When it's on, the very next OFF for this slot
+          description: An input_boolean helper (optional). When it's on, the very next OFF for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -694,6 +756,12 @@ blueprint:
       name: Taraweeh
       collapsed: true
       input:
+        taraweeh_enabled:
+          name: Taraweeh - enabled
+          description: Untick to leave Taraweeh out of this automation completely. Its triggers do nothing and none of its other boxes need filling in. Use this to run Taraweeh from a separate automation with its own light settings.
+          default: true
+          selector:
+            boolean: {}
         taraweeh_entity:
           name: Taraweeh - time sensor
           description: The Awqaat MT time sensor for Taraweeh (used by the "minutes before/after" option
@@ -726,9 +794,10 @@ blueprint:
         taraweeh_on_trigger_entity:
           name: Taraweeh ON - trigger entity
           description: e.g. a door sensor or amplifier. Only used if the toggle above is on.
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         taraweeh_on_trigger_to_state:
           name: Taraweeh ON - trigger entity's state to watch for
           description: e.g. "on", "open", "playing". Only used if the toggle above is on.
@@ -743,9 +812,10 @@ blueprint:
             condition: {}
         taraweeh_skip_next_on_entity:
           name: Taraweeh - 'skip next ON' helper
-          description: An input_boolean helper (required). When it's on, the very next ON for this slot
+          description: An input_boolean helper (optional). When it's on, the very next ON for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -780,9 +850,10 @@ blueprint:
             boolean: {}
         taraweeh_off_trigger_entity:
           name: Taraweeh OFF - trigger entity
-          default: null
+          default: []
           selector:
-            entity: {}
+            entity:
+              multiple: true
         taraweeh_off_trigger_to_state:
           name: Taraweeh OFF - trigger entity's state to watch for
           default: ''
@@ -796,9 +867,10 @@ blueprint:
             condition: {}
         taraweeh_skip_next_off_entity:
           name: Taraweeh - 'skip next OFF' helper
-          description: An input_boolean helper (required). When it's on, the very next OFF for this slot
+          description: An input_boolean helper (optional). When it's on, the very next OFF for this slot
             is skipped once, then this clears itself automatically. If you don't want per-slot skip control,
             just point every slot's skip fields at the same couple of shared input_booleans.
+          default: null
           selector:
             entity:
               filter:
@@ -829,6 +901,61 @@ blueprint:
           default: []
           selector:
             action: {}
+        verify_enable:
+          name: Check the lights after ON and OFF
+          description: After each ON or OFF, wait, then check the lights really are in the state the action asked for (on at the right brightness and colour temperature, or off). If not, the action is sent again. The lights, brightness, brightness % and colour temperature are read from the light.turn_on step in your ON action, and the lights from the light.turn_off step in your OFF action. If it cannot tell (for example you use a scene or script), it waits for the resend delay below and sends the action once more.
+          default: true
+          selector:
+            boolean: {}
+        verify_wait:
+          name: Wait before checking
+          description: Seconds to wait after the action before checking. Any transition time in your action is added automatically.
+          default: 10
+          selector:
+            number:
+              min: 1
+              max: 120
+              unit_of_measurement: seconds
+              mode: box
+        verify_retries:
+          name: Extra attempts
+          description: How many more times to send the action if the check fails. 0 turns the check and resending off.
+          default: 2
+          selector:
+            number:
+              min: 0
+              max: 5
+              mode: box
+        verify_bri_tol:
+          name: Brightness allowed to differ by
+          description: In percentage points of full brightness. 1% against an expected 80% fails, 75% passes.
+          default: 10
+          selector:
+            number:
+              min: 0
+              max: 50
+              unit_of_measurement: '%'
+              mode: box
+        verify_kel_tol:
+          name: Colour temperature allowed to differ by
+          description: Bulbs round their colour temperature, so allow a little.
+          default: 300
+          selector:
+            number:
+              min: 0
+              max: 2000
+              unit_of_measurement: K
+              mode: box
+        verify_fallback_delay:
+          name: Resend after, if the lights can't be read
+          description: Used when your action uses a scene, script or anything the check can't read. Seconds to wait before sending the action once more.
+          default: 30
+          selector:
+            number:
+              min: 5
+              max: 300
+              unit_of_measurement: seconds
+              mode: box
         skip_next_on_global_entity:
           name: Global 'skip next ON' helper
           description: An input_boolean helper (required). When on, the very next ON across ANY slot is
@@ -1109,6 +1236,20 @@ variables:
   skip_next_on_global_entity: !input 'skip_next_on_global_entity'
   skip_next_off_global_entity: !input 'skip_next_off_global_entity'
   dhuhr_exclude_fridays: !input 'dhuhr_exclude_fridays'
+  fajr_enabled: !input 'fajr_enabled'
+  dhuhr_enabled: !input 'dhuhr_enabled'
+  asr_enabled: !input 'asr_enabled'
+  maghrib_enabled: !input 'maghrib_enabled'
+  isha_enabled: !input 'isha_enabled'
+  jumuah_enabled: !input 'jumuah_enabled'
+  taraweeh_enabled: !input 'taraweeh_enabled'
+  verify_enable: !input 'verify_enable'
+  verify_wait: !input 'verify_wait'
+  verify_retries: !input 'verify_retries'
+  verify_bri_tol: !input 'verify_bri_tol'
+  verify_kel_tol: !input 'verify_kel_tol'
+  verify_fallback_delay: !input 'verify_fallback_delay'
+  verify_bri_tol255: '{{ (verify_bri_tol | float(10)) * 2.55 }}'
   fajr_skip_next_on_entity: !input 'fajr_skip_next_on_entity'
   fajr_skip_next_off_entity: !input 'fajr_skip_next_off_entity'
   dhuhr_skip_next_on_entity: !input 'dhuhr_skip_next_on_entity'
@@ -1130,7 +1271,7 @@ action:
       value_template: '{{ trigger.id == ''fajr_on_time'' }}'
     sequence: &id001
     - condition: template
-      value_template: '{{ true }}'
+      value_template: '{{ fajr_enabled }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1140,9 +1281,13 @@ action:
           == ''on'') or ((skip_next_on_global_entity) not in [none,''''] and states(skip_next_on_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'fajr_skip_next_on_entity'
+      - if:
+        - condition: template
+          value_template: '{{ fajr_skip_next_on_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ fajr_skip_next_on_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_on_global_entity'
@@ -1153,6 +1298,70 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'on_action'
+      - &vfy_on
+        if:
+        - condition: template
+          value_template: '{{ verify_enable and (verify_retries | int(2)) > 0 }}'
+        then:
+        - variables:
+            chk_steps: !input 'on_action'
+            chk: |-
+              {% set ns = namespace(items=[], tr=0) %}
+              {% for s in chk_steps if s is mapping %}
+                {% set act = s.get('action') or s.get('service') or '' %}
+                {% if act == 'light.turn_on' %}
+                  {% set tg = s.get('target') or {} %}
+                  {% set dd = s.get('data') or {} %}
+                  {% set raw = tg.get('entity_id') or dd.get('entity_id') or [] %}
+                  {% set raw = raw.split(',') if raw is string else raw %}
+                  {% set bri = none %}
+                  {% if dd.get('brightness_pct') is not none %}{% set bri = (dd.get('brightness_pct') | float(0)) * 2.55 %}
+                  {% elif dd.get('brightness') is not none %}{% set bri = dd.get('brightness') | float(0) %}{% endif %}
+                  {% set kel = dd.get('color_temp_kelvin') %}
+                  {% set ns.tr = [ns.tr, (dd.get('transition') | float(0))] | max %}
+                  {% for e in raw %}{% set l = e | string | trim %}{% if l.startswith('light.') %}
+                    {% set ns.items = ns.items + [{'l': l, 'bri': bri, 'kel': (kel | float(0)) if kel is not none else none}] %}
+                  {% endif %}{% endfor %}
+                {% endif %}
+              {% endfor %}
+              {% set o = namespace(out=[], seen=[]) %}
+              {% for it in ns.items | reverse %}{% if it.l not in o.seen %}{% set o.seen = o.seen + [it.l] %}{% set o.out = o.out + [it] %}{% endif %}{% endfor %}
+              {{ {'lights': o.out, 'tr': ns.tr} }}
+        - choose:
+          - conditions:
+            - condition: template
+              value_template: '{{ chk.lights | length > 0 }}'
+            sequence:
+            - delay:
+                seconds: '{{ (verify_wait | float(10)) + chk.tr }}'
+            - repeat:
+                while:
+                - condition: template
+                  value_template: '{{ repeat.index <= (verify_retries | int(2)) }}'
+                - condition: template
+                  value_template: |-
+                    {% set n = namespace(bad=false) %}
+                    {% for e in chk.lights %}
+                      {% if states(e.l) != 'on' %}{% set n.bad = true %}
+                      {% else %}
+                        {% set b = state_attr(e.l, 'brightness') %}
+                        {% if e.bri is not none and b is not none and ((b | float(0)) - e.bri) | abs > verify_bri_tol255 %}{% set n.bad = true %}{% endif %}
+                        {% set k = state_attr(e.l, 'color_temp_kelvin') %}
+                        {% if e.kel is not none and k is not none and ((k | float(0)) - e.kel) | abs > (verify_kel_tol | float(300)) %}{% set n.bad = true %}{% endif %}
+                      {% endif %}
+                    {% endfor %}{{ n.bad }}
+                sequence:
+                - choose:
+                  - conditions: []
+                    sequence: !input 'on_action'
+                - delay:
+                    seconds: '{{ (verify_wait | float(10)) + chk.tr }}'
+          default:
+          - delay:
+              seconds: '{{ verify_fallback_delay | float(30) }}'
+          - choose:
+            - conditions: []
+              sequence: !input 'on_action'
       - if:
         - condition: template
           value_template: '{{ circadian_enable }}'
@@ -1175,7 +1384,7 @@ action:
       value_template: '{{ trigger.id == ''fajr_off_time'' }}'
     sequence: &id002
     - condition: template
-      value_template: '{{ true }}'
+      value_template: '{{ fajr_enabled }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1185,9 +1394,13 @@ action:
           == ''on'') or ((skip_next_off_global_entity) not in [none,''''] and states(skip_next_off_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'fajr_skip_next_off_entity'
+      - if:
+        - condition: template
+          value_template: '{{ fajr_skip_next_off_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ fajr_skip_next_off_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_off_global_entity'
@@ -1201,6 +1414,61 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'off_action'
+      - &vfy_off
+        if:
+        - condition: template
+          value_template: '{{ verify_enable and (verify_retries | int(2)) > 0 }}'
+        then:
+        - variables:
+            chk_steps: !input 'off_action'
+            chk: |-
+              {% set ns = namespace(items=[], tr=0) %}
+              {% for s in chk_steps if s is mapping %}
+                {% set act = s.get('action') or s.get('service') or '' %}
+                {% if act == 'light.turn_off' %}
+                  {% set tg = s.get('target') or {} %}
+                  {% set dd = s.get('data') or {} %}
+                  {% set raw = tg.get('entity_id') or dd.get('entity_id') or [] %}
+                  {% set raw = raw.split(',') if raw is string else raw %}
+                  {% set bri = none %}
+                  {% if dd.get('brightness_pct') is not none %}{% set bri = (dd.get('brightness_pct') | float(0)) * 2.55 %}
+                  {% elif dd.get('brightness') is not none %}{% set bri = dd.get('brightness') | float(0) %}{% endif %}
+                  {% set kel = dd.get('color_temp_kelvin') %}
+                  {% set ns.tr = [ns.tr, (dd.get('transition') | float(0))] | max %}
+                  {% for e in raw %}{% set l = e | string | trim %}{% if l.startswith('light.') %}
+                    {% set ns.items = ns.items + [{'l': l, 'bri': bri, 'kel': (kel | float(0)) if kel is not none else none}] %}
+                  {% endif %}{% endfor %}
+                {% endif %}
+              {% endfor %}
+              {% set o = namespace(out=[], seen=[]) %}
+              {% for it in ns.items | reverse %}{% if it.l not in o.seen %}{% set o.seen = o.seen + [it.l] %}{% set o.out = o.out + [it] %}{% endif %}{% endfor %}
+              {{ {'lights': o.out, 'tr': ns.tr} }}
+        - choose:
+          - conditions:
+            - condition: template
+              value_template: '{{ chk.lights | length > 0 }}'
+            sequence:
+            - delay:
+                seconds: '{{ (verify_wait | float(10)) + chk.tr }}'
+            - repeat:
+                while:
+                - condition: template
+                  value_template: '{{ repeat.index <= (verify_retries | int(2)) }}'
+                - condition: template
+                  value_template: |-
+                    {{ chk.lights | map(attribute='l') | select('is_state', 'on') | list | length > 0 }}
+                sequence:
+                - choose:
+                  - conditions: []
+                    sequence: !input 'off_action'
+                - delay:
+                    seconds: '{{ (verify_wait | float(10)) + chk.tr }}'
+          default:
+          - delay:
+              seconds: '{{ verify_fallback_delay | float(30) }}'
+          - choose:
+            - conditions: []
+              sequence: !input 'off_action'
   - conditions:
     - condition: template
       value_template: '{{ trigger.id == ''fajr_off_trigger'' }}'
@@ -1212,7 +1480,7 @@ action:
       value_template: '{{ trigger.id == ''dhuhr_on_time'' }}'
     sequence: &id003
     - condition: template
-      value_template: '{{ (not (dhuhr_exclude_fridays and now().weekday() == 4)) }}'
+      value_template: '{{ (dhuhr_enabled and not (dhuhr_exclude_fridays and now().weekday() == 4)) }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1222,9 +1490,13 @@ action:
           == ''on'') or ((skip_next_on_global_entity) not in [none,''''] and states(skip_next_on_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'dhuhr_skip_next_on_entity'
+      - if:
+        - condition: template
+          value_template: '{{ dhuhr_skip_next_on_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ dhuhr_skip_next_on_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_on_global_entity'
@@ -1235,6 +1507,7 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'on_action'
+      - *vfy_on
       - if:
         - condition: template
           value_template: '{{ circadian_enable }}'
@@ -1257,7 +1530,7 @@ action:
       value_template: '{{ trigger.id == ''dhuhr_off_time'' }}'
     sequence: &id004
     - condition: template
-      value_template: '{{ (not (dhuhr_exclude_fridays and now().weekday() == 4)) }}'
+      value_template: '{{ (dhuhr_enabled and not (dhuhr_exclude_fridays and now().weekday() == 4)) }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1267,9 +1540,13 @@ action:
           == ''on'') or ((skip_next_off_global_entity) not in [none,''''] and states(skip_next_off_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'dhuhr_skip_next_off_entity'
+      - if:
+        - condition: template
+          value_template: '{{ dhuhr_skip_next_off_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ dhuhr_skip_next_off_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_off_global_entity'
@@ -1283,6 +1560,7 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'off_action'
+      - *vfy_off
   - conditions:
     - condition: template
       value_template: '{{ trigger.id == ''dhuhr_off_trigger'' }}'
@@ -1294,7 +1572,7 @@ action:
       value_template: '{{ trigger.id == ''asr_on_time'' }}'
     sequence: &id005
     - condition: template
-      value_template: '{{ true }}'
+      value_template: '{{ asr_enabled }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1304,9 +1582,13 @@ action:
           == ''on'') or ((skip_next_on_global_entity) not in [none,''''] and states(skip_next_on_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'asr_skip_next_on_entity'
+      - if:
+        - condition: template
+          value_template: '{{ asr_skip_next_on_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ asr_skip_next_on_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_on_global_entity'
@@ -1317,6 +1599,7 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'on_action'
+      - *vfy_on
       - if:
         - condition: template
           value_template: '{{ circadian_enable }}'
@@ -1339,7 +1622,7 @@ action:
       value_template: '{{ trigger.id == ''asr_off_time'' }}'
     sequence: &id006
     - condition: template
-      value_template: '{{ true }}'
+      value_template: '{{ asr_enabled }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1349,9 +1632,13 @@ action:
           == ''on'') or ((skip_next_off_global_entity) not in [none,''''] and states(skip_next_off_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'asr_skip_next_off_entity'
+      - if:
+        - condition: template
+          value_template: '{{ asr_skip_next_off_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ asr_skip_next_off_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_off_global_entity'
@@ -1365,6 +1652,7 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'off_action'
+      - *vfy_off
   - conditions:
     - condition: template
       value_template: '{{ trigger.id == ''asr_off_trigger'' }}'
@@ -1376,7 +1664,7 @@ action:
       value_template: '{{ trigger.id == ''maghrib_on_time'' }}'
     sequence: &id007
     - condition: template
-      value_template: '{{ true }}'
+      value_template: '{{ maghrib_enabled }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1386,9 +1674,13 @@ action:
           == ''on'') or ((skip_next_on_global_entity) not in [none,''''] and states(skip_next_on_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'maghrib_skip_next_on_entity'
+      - if:
+        - condition: template
+          value_template: '{{ maghrib_skip_next_on_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ maghrib_skip_next_on_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_on_global_entity'
@@ -1399,6 +1691,7 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'on_action'
+      - *vfy_on
       - if:
         - condition: template
           value_template: '{{ circadian_enable }}'
@@ -1421,7 +1714,7 @@ action:
       value_template: '{{ trigger.id == ''maghrib_off_time'' }}'
     sequence: &id008
     - condition: template
-      value_template: '{{ true }}'
+      value_template: '{{ maghrib_enabled }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1431,9 +1724,13 @@ action:
           == ''on'') or ((skip_next_off_global_entity) not in [none,''''] and states(skip_next_off_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'maghrib_skip_next_off_entity'
+      - if:
+        - condition: template
+          value_template: '{{ maghrib_skip_next_off_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ maghrib_skip_next_off_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_off_global_entity'
@@ -1447,6 +1744,7 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'off_action'
+      - *vfy_off
   - conditions:
     - condition: template
       value_template: '{{ trigger.id == ''maghrib_off_trigger'' }}'
@@ -1458,7 +1756,7 @@ action:
       value_template: '{{ trigger.id == ''isha_on_time'' }}'
     sequence: &id009
     - condition: template
-      value_template: '{{ true }}'
+      value_template: '{{ isha_enabled }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1468,9 +1766,13 @@ action:
           == ''on'') or ((skip_next_on_global_entity) not in [none,''''] and states(skip_next_on_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'isha_skip_next_on_entity'
+      - if:
+        - condition: template
+          value_template: '{{ isha_skip_next_on_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ isha_skip_next_on_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_on_global_entity'
@@ -1481,6 +1783,7 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'on_action'
+      - *vfy_on
       - if:
         - condition: template
           value_template: '{{ circadian_enable }}'
@@ -1503,7 +1806,7 @@ action:
       value_template: '{{ trigger.id == ''isha_off_time'' }}'
     sequence: &id010
     - condition: template
-      value_template: '{{ true }}'
+      value_template: '{{ isha_enabled }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1513,9 +1816,13 @@ action:
           == ''on'') or ((skip_next_off_global_entity) not in [none,''''] and states(skip_next_off_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'isha_skip_next_off_entity'
+      - if:
+        - condition: template
+          value_template: '{{ isha_skip_next_off_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ isha_skip_next_off_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_off_global_entity'
@@ -1529,6 +1836,7 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'off_action'
+      - *vfy_off
   - conditions:
     - condition: template
       value_template: '{{ trigger.id == ''isha_off_trigger'' }}'
@@ -1540,7 +1848,7 @@ action:
       value_template: '{{ trigger.id == ''jumuah_on_time'' }}'
     sequence: &id011
     - condition: template
-      value_template: '{{ (now().weekday() == 4) }}'
+      value_template: '{{ (jumuah_enabled and now().weekday() == 4) }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1550,9 +1858,13 @@ action:
           == ''on'') or ((skip_next_on_global_entity) not in [none,''''] and states(skip_next_on_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'jumuah_skip_next_on_entity'
+      - if:
+        - condition: template
+          value_template: '{{ jumuah_skip_next_on_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ jumuah_skip_next_on_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_on_global_entity'
@@ -1563,6 +1875,7 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'on_action'
+      - *vfy_on
       - if:
         - condition: template
           value_template: '{{ circadian_enable }}'
@@ -1585,7 +1898,7 @@ action:
       value_template: '{{ trigger.id == ''jumuah_off_time'' }}'
     sequence: &id012
     - condition: template
-      value_template: '{{ (now().weekday() == 4) }}'
+      value_template: '{{ (jumuah_enabled and now().weekday() == 4) }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1595,9 +1908,13 @@ action:
           == ''on'') or ((skip_next_off_global_entity) not in [none,''''] and states(skip_next_off_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'jumuah_skip_next_off_entity'
+      - if:
+        - condition: template
+          value_template: '{{ jumuah_skip_next_off_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ jumuah_skip_next_off_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_off_global_entity'
@@ -1611,6 +1928,7 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'off_action'
+      - *vfy_off
   - conditions:
     - condition: template
       value_template: '{{ trigger.id == ''jumuah_off_trigger'' }}'
@@ -1622,7 +1940,7 @@ action:
       value_template: '{{ trigger.id == ''taraweeh_on_time'' }}'
     sequence: &id013
     - condition: template
-      value_template: '{{ true }}'
+      value_template: '{{ taraweeh_enabled }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1632,9 +1950,13 @@ action:
           == ''on'') or ((skip_next_on_global_entity) not in [none,''''] and states(skip_next_on_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'taraweeh_skip_next_on_entity'
+      - if:
+        - condition: template
+          value_template: '{{ taraweeh_skip_next_on_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ taraweeh_skip_next_on_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_on_global_entity'
@@ -1645,6 +1967,7 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'on_action'
+      - *vfy_on
       - if:
         - condition: template
           value_template: '{{ circadian_enable }}'
@@ -1667,7 +1990,7 @@ action:
       value_template: '{{ trigger.id == ''taraweeh_off_time'' }}'
     sequence: &id014
     - condition: template
-      value_template: '{{ true }}'
+      value_template: '{{ taraweeh_enabled }}'
     - condition: template
       value_template: '{{ not (pause_timer_entity not in [none,''''] and states(pause_timer_entity) ==
         ''active'') }}'
@@ -1677,9 +2000,13 @@ action:
           == ''on'') or ((skip_next_off_global_entity) not in [none,''''] and states(skip_next_off_global_entity)
           == ''on'')) }}'
       then:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: !input 'taraweeh_skip_next_off_entity'
+      - if:
+        - condition: template
+          value_template: '{{ taraweeh_skip_next_off_entity not in [none, ''''] }}'
+        then:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: '{{ taraweeh_skip_next_off_entity }}'
       - action: input_boolean.turn_off
         target:
           entity_id: !input 'skip_next_off_global_entity'
@@ -1693,6 +2020,7 @@ action:
       - choose:
         - conditions: []
           sequence: !input 'off_action'
+      - *vfy_off
   - conditions:
     - condition: template
       value_template: '{{ trigger.id == ''taraweeh_off_trigger'' }}'
