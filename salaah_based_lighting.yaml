@@ -1,5 +1,5 @@
 blueprint:
-  name: Awqaat MT - Prayer Lights (7 slots, overlap-safe, circadian, pause/skip)
+  name: Salaah based Lighting
   description: A dedicated lights blueprint for the 5 daily Salaah plus Jumuah and Taraweeh. Each of the
     7 slots independently chooses how it turns ON and OFF (minutes before/after a time sensor, and/or
     a trigger entity, with optional conditions on the trigger-entity option). All 7 slots share one ON
